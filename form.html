@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and Registration</title>
+    <link rel="stylesheet" href="form.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- NEW: Cinematic Form Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Prevents scrollbars from the video */
+        }
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        #backgroundVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Dark overlay for readability */
+            z-index: -1;
+        }
+        .form-wrapper {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(20, 20, 20, 0.8);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        .form-header {
+            margin-bottom: 30px;
+        }
+        #formTitle {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #f44336;
+            box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.3);
+        }
+        /* --- NEW: Password Toggle Icon Styles --- */
+        .password-wrapper {
+            position: relative;
+        }
+        .password-wrapper input[type="password"],
+        .password-wrapper input[type="text"] {
+            padding-right: 45px; /* Make space for the icon */
+        }
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover { color: #fff; }
+        .form-group.remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+        .form-group.remember-me input[type="checkbox"] {
+            width: auto;
+            accent-color: #f44336;
+        }
+        .form-group.remember-me label {
+            margin: 0;
+            color: #ccc;
+            font-weight: normal;
+            font-size: 0.9rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #f44336;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #d32f2f;
+        }
+        .links {
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+        .links a {
+            color: #f44336;
+            text-decoration: none;
+            margin: 0 5px;
+            transition: color 0.3s;
+        }
+        .links a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        /* --- NEW: Form Message Styles --- */
+        .form-message {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-align: center;
+        }
+        .form-message.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+        .form-message.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop id="backgroundVideo">
+            <source src="video/video.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+    
+    <main class="form-wrapper">
+        <div class="form-header">
+            <h2 id="formTitle">Login</h2>
+        </div>
+
+        <!-- NEW: Message Display Area -->
+        <div id="formMessage" class="form-message" style="display: none;"></div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="form-container">
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" required>
+                        <span class="toggle-password" data-target="password"></span>
+                    </div>
+                </div>
+                <div class="form-group remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember Me</label>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <div class="links">
+                    <a href="#" onclick="showRegisterForm()">Create an Account</a> |
+                    <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerForm" class="form-container" style="display: none;">
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regUsername">Username:</label>
+                    <input type="text" id="regUsername" name="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPassword" name="regPassword" required>
+                        <span class="toggle-password" data-target="regPassword"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regConfirmPassword" name="regConfirmPassword" required>
+                        <span class="toggle-password" data-target="regConfirmPassword"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Register</button>
+                <div class="links">
+                    <a href="#" onclick="showLoginForm()">Already have an account? Login</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgotPasswordContainer" class="form-container" style="display: none;">
+            <!-- Step 1: Find User -->
+            <form id="findUserForm" onsubmit="handleFindUser(event)">
+                <div class="form-group">
+                    <label for="forgotUsername">Enter your username:</label>
+                    <input type="text" id="forgotUsername" name="forgotUsername" required>
+                </div>
+                <button type="submit" class="btn">Find Account</button>
+                <div class="links">
+                    <a href="#" onclick="showLoginForm()">Back to Login</a>
+                </div>
+            </form>
+
+            <!-- Step 2: Reset Password (Initially Hidden) -->
+            <form id="resetPasswordForm" onsubmit="handleResetPassword(event)" style="display: none;">
+                <input type="hidden" id="userToReset">
+                <p style="text-align: center; margin-bottom: 15px; color: #ccc;">Resetting password for <strong id="usernameForReset" style="color: #fff;"></strong></p>
+                <div class="form-group">
+                    <label for="newPasswordForgot">New Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="newPasswordForgot" required>
+                        <span class="toggle-password" data-target="newPasswordForgot"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPasswordForgot">Confirm New Password:</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmNewPasswordForgot" required>
+                        <span class="toggle-password" data-target="confirmNewPasswordForgot"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Reset Password</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="form.js"></script>
+</body>
+</html>

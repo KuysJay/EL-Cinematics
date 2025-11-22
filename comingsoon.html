@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL CINEMATICS</title>
+    <link rel="stylesheet" href="comingsoon.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html"><img src="poster/el.jfif" alt="el"/></a>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="nowshowing.html">Now Showing</a></li>
+                <li><a href="advance.html">Advance Ticket Selling</a></li>
+                <li><a href="comingsoon.html">Coming Soon</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li id="login-link"><a href="form.html">Log In</a></li>
+                <li class="profile-nav-item" style="display: none;">
+                    <a href="javascript:void(0);" class="profile-nav-trigger" title="My Account">
+                        <img id="navProfilePic" src="poster/default-avatar.png" alt="Profile" class="nav-profile-pic">
+                    </a>
+                    <div class="profile-dropdown">
+                        <a href="profile.html">My Profile</a>
+                        <a href="my-tickets.html">Booked Tickets</a>
+                        <a href="inbox.html">Inbox</a>
+                        <a href="form.html">Log Out</a>
+                    </div>
+                </li>
+            </ul>
+            </nav>
+           <div class="search-container">
+                <input type="text" id="movieSearchInput" placeholder="Search for a movie...">
+                <button id="searchButton" class="search-icon" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </header>
+
+  <main>
+    <h1>Coming Soon</h1>
+
+    <div class="posters-container" aria-label="Now Showing">
+      <a href="prettycrazy.html" class="poster-card" tabindex="0" aria-label="pretty">
+        <img class="poster-image" src="poster/prettycrazy.jpg" alt="pretty"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+
+      <a href="runningman.html" class="poster-card" tabindex="0" aria-label="runningman">
+        <img class="poster-image" src="poster/runningman.jfif" alt="runningman"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+
+      <a href="walltowall.html" class="poster-card" tabindex="0" aria-label="walltowall">
+        <img class="poster-image" src="poster/walltowall.jfif" alt="walltowall"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+
+      <a href="aibs.html" class="poster-card" tabindex="0" aria-label="aibs3">
+        <img class="poster-image" src="poster/aibs3.jpg" alt="aibs3"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+
+      <a href="now.html" class="poster-card" tabindex="0" aria-label="now">
+        <img class="poster-image" src="poster/now.jpg" alt="now"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+
+      <a href="holynight.html" class="poster-card" tabindex="0" aria-label="holynight">
+        <img class="poster-image" src="poster/holynight.jpg" alt="holynight"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+      <a href="zoo.html" class="poster-card" tabindex="0" aria-label="zoo">
+        <img class="poster-image" src="poster/zoo.jfif" alt="zoo"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+      <a href="conjuring.html" class="poster-card" tabindex="0" aria-label="conjuring">
+        <img class="poster-image" src="poster/conjuring.webp" alt="conjuring"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+      <a href="reader.html" class="poster-card" tabindex="0" aria-label="reader">
+        <img class="poster-image" src="poster/reader.jfif" alt="reader"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+      <a href="chainsaw.html" class="poster-card" tabindex="0" aria-label="chainsaw">
+        <img class="poster-image" src="poster/chainsaw.jpg" alt="chainsaw"/>
+        <div class="poster-overlay">Click poster to View Movie</div>
+      </a>
+    </div><br><br>
+  </main>
+
+    
+    <footer>
+        <p>&copy; 2025 EL CINEMATICS. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

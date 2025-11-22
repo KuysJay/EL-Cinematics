@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title> <!-- This will be set by JS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Reusing an existing style for the details page layout -->
+    <link rel="stylesheet" href="superman.css">
+    <link rel="stylesheet" href="superman1.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html"><img src="poster/el.jfif" alt="el"/></a>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="nowshowing.html">Now Showing</a></li>
+                <li><a href="advance.html">Advance Ticket Selling</a></li>
+                <li><a href="comingsoon.html">Coming Soon</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li id="login-link"><a href="form.html">Log In</a></li>
+                <li class="profile-nav-item" style="display: none;">
+                    <a href="javascript:void(0);" class="profile-nav-trigger" title="My Account">
+                        <img id="navProfilePic" src="poster/default-avatar.png" alt="Profile" class="nav-profile-pic">
+                    </a>
+                    <div class="profile-dropdown">
+                        <a href="profile.html">My Profile</a>
+                        <a href="my-tickets.html">Booked Tickets</a>
+                        <a href="form.html">Log Out</a>
+                    </div>
+                </li>
+            </ul>
+            </nav>
+            <div class="search-container">
+                <input type="text" id="movieSearchInput" placeholder="Search for a movie...">
+                <button id="searchButton" class="search-icon" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="cinema-info">
+            <h2>EL CINEMATICS: Ilocos Sur</h2>
+            <p><strong>Address:</strong> Brgy. Jardin, Tagudin, Ilocos Sur</p>
+            <p><strong>Contact Number:</strong> 09090909090</p>
+            <p><strong>Cinemas:</strong> 2</p>
+        </section>
+        <h2 class="now-showing" id="movie-category-title"></h2>
+        <div class="movie-section">
+            <div class="poster">
+                <img src="" alt="" id="movie-poster" />
+            </div>
+            <div class="details" role="region" aria-labelledby="movie-title">
+                <div class="title" id="movie-title"></div>
+                <div class="info" id="movie-info">
+                    <!-- Movie details will be injected here by JavaScript -->
+                </div>
+
+               <select class="buy-tickets" id="dateDropdown">
+                    <option value="">SELECT AVAILABLE DATE/S:</option>
+                    <option value="December 10, 2025">December 10, 2025</option>
+                    <option value="December 11, 2025">December 11, 2025</option>
+                    <option value="December 12, 2025">December 12, 2025</option>
+                </select>
+
+                <select class="buy-tickets" id="formatDropdown">
+                    <option value="">WATCH IN:</option>
+                    <option value="2D">2D</option>
+                    <option value="3D">3D</option>
+                </select>
+
+                <select class="buy-tickets" id="timeDropdown">
+                    <option value="">SELECT TIME:</option>
+                    <option value="2:30 PM">2:30 PM</option>
+                    <option value="5:30 PM">5:30 PM</option>
+                    <option value="8:30 PM">8:30 PM</option>
+                </select>
+
+                <select class="buy-tickets" id="cinemaDropdown">
+                    <option value="">SELECT CINEMA:</option>
+                    <option value="Cinema 1">Cinema 1</option>
+                    <option value="Cinema 2">Cinema 2</option>
+                </select>
+
+                <button type="button" onclick="goToSeating(this)" id="goToSeatingBtn" data-movie="">View Seating Schedule</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Trailer Modal -->
+    <div id="trailerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header" id="trailer-modal-title"></div>
+            <div class="video-container" id="trailer-video-container">
+                <iframe width="560" height="315" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EL CINEMATICS. All rights reserved.</p>
+    </footer>
+
+    <script src="movies.js"></script>
+    <script src="script.js"></script>
+    <script src="movie-details.js"></script>
+</body>
+</html>

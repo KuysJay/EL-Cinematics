@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - EL CINEMATICS</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .status {
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .status-new { background-color: #3498db; }
+        .status-read { background-color: #f39c12; }
+        .status-replied { background-color: #2ecc71; }
+        .status-pending-verification { background-color: #e67e22; } /* A distinct orange for verification */
+        .status-pending-payment { background-color: #e67e22; } /* Same orange for pending payment */
+
+        /* Professional Table Styles */
+        .movie-list-container table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #2c2c2c;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .movie-list-container th,
+        .movie-list-container td {
+            padding: 15px 20px;
+            text-align: left;
+            color: #ddd;
+            vertical-align: middle;
+        }
+
+        .movie-list-container thead tr {
+            background-color: #3a3a3a;
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+
+        .movie-list-container tbody tr {
+            border-bottom: 1px solid #3a3a3a;
+            transition: background-color 0.2s;
+        }
+
+        .movie-list-container tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .movie-list-container tbody tr:hover {
+            background-color: #383838;
+        }
+
+        .movie-list-container .actions-cell {
+            /* Center buttons and prevent them from wrapping to a new line */
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Center the 'Actions' header text */
+        .movie-list-container th:last-child {
+            text-align: center;
+        }
+
+        .movie-list-container .poster-cell img {
+            width: 45px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Make action buttons more compact to prevent wrapping */
+        .movie-list-container .actions-cell button {
+            padding: 6px 12px;
+            font-size: 0.9em;
+            margin: 0 2px; /* Add small horizontal margin for spacing */
+            width: 85px; /* Give all buttons a fixed width for perfect alignment */
+            box-sizing: border-box; /* Ensure padding is included in the width */
+        }
+
+        /* Redesigned Search Bar */
+        .search-admin-container {
+            position: relative;
+        }
+
+        .search-admin-container input[type="text"] {
+            width: 100%;
+            padding: 10px 15px 10px 40px; /* Left padding for icon */
+            background-color: #3a3a3a;
+            border: 1px solid #555;
+            color: #f0f0f0;
+            border-radius: 20px; /* Rounded corners */
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23999' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 15px center;
+        }
+
+        .search-admin-container input[type="text"]::placeholder {
+            color: #888;
+        }
+
+        .search-admin-container input[type="text"]:focus {
+            outline: none;
+            border-color: #f44336;
+            background-color: #444;
+            box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.3);
+        }
+
+        /* View Message Modal Redesign */
+        #messageModal .modal-content {
+            max-width: 700px;
+        }
+
+        #messageModal #messageModalTitle {
+            color: #f44336;
+            border-bottom: 1px solid #444;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        #messageDetails {
+            line-height: 1.8;
+        }
+
+        #messageDetails p {
+            margin: 10px 0;
+            color: #ccc;
+        }
+
+        #messageDetails strong {
+            color: #fff;
+            font-weight: 600;
+            min-width: 120px;
+            display: inline-block;
+        }
+
+        #messageDetails a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        #messageDetails a:hover {
+            text-decoration: underline;
+        }
+
+        #messageDetails hr {
+            border: 0;
+            height: 1px;
+            background-color: #444;
+            margin: 25px 0;
+        }
+
+        /* Style the "Message:" label */
+        #messageDetails p:nth-of-type(7) {
+            margin-bottom: 5px;
+        }
+        #messageDetails p:nth-of-type(7) strong {
+            min-width: 0; /* Reset alignment for this label */
+        }
+
+        /* Style the actual message content */
+        #messageDetails p:nth-of-type(8) {
+            background-color: #222;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #3a3a3a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            margin-top: 0;
+        }
+
+        /* Conversation Bubble Styles (for Message Modal) */
+        #messageConversation {
+            max-height: 40vh;
+            overflow-y: auto;
+            padding: 10px;
+            background-color: #222;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .message-bubble {
+            padding: 12px 18px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            max-width: 80%;
+            line-height: 1.5;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        .user-message {
+            background-color: #3a3a3a;
+            color: #eee;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        .admin-reply {
+            background-color: #f44336;
+            color: #fff;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        .message-bubble .meta {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-bottom: 4px;
+            opacity: 0.9;
+        }
+        .admin-reply .meta {
+            color: #eee;
+        }
+
+        /* Reply Form Container Styles */
+        .reply-form-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start; /* Align items to the top */
+            margin-top: 20px;
+        }
+        #messageReplyText {
+            flex-grow: 1; /* Take up available space */
+            min-height: 50px;
+            padding: 12px;
+            background-color: #3a3a3a;
+            border: 1px solid #555;
+            color: #f0f0f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        #messageReplyText:focus {
+            outline: none;
+            border-color: #f44336;
+            box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.3);
+        }
+        #sendMessageReplyBtn {
+            flex-shrink: 0; /* Prevent button from shrinking */
+            padding: 12px 20px;
+        }
+
+        /* --- NEW: Toolbar Button Styles --- */
+        /* Base styles for all toolbar buttons for consistency */
+        .toolbar button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            font-weight: 600;
+        }
+        .toolbar .btn-primary {
+            background-color: #f44336;
+            color: white;
+        }
+        .toolbar .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        /* --- NEW: Toast Notification Style --- */
+        #toast-notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #2ecc71; /* Green for success */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, bottom 0.3s;
+            font-weight: 600;
+        }
+        #toast-notification.show {
+            opacity: 1;
+            visibility: visible;
+            bottom: 30px;
+        }
+        #toast-notification.error {
+            background-color: #e74c3c; /* Red for error */
+        }
+
+        /* --- NEW: Date Selector Toolbar Styles --- */
+        .admin-main-toolbar {
+            background-color: #1c1c1c;
+            padding: 10px 20px;
+            margin: 0 auto;
+            max-width: 1200px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .date-selector-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .date-selector-container label {
+            font-weight: 600;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        .date-selector-container select {
+            background-color: #3a3a3a;
+            color: #f0f0f0;
+            border: 1px solid #555;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .date-selector-container select:focus {
+            outline: none;
+            border-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <h1>Administrator</h1>
+        <button id="logoutBtn">Logout</button>
+    </header>
+ 
+    <!-- NEW: Month/Year Selector Toolbar -->
+    <div class="admin-main-toolbar">
+        <div class="date-selector-container">
+            <label for="yearSelector">Year:</label>
+            <select id="yearSelector"></select>
+            <label for="monthSelector">Month:</label>
+            <select id="monthSelector">
+                <option value="0">January</option>
+                <option value="1">February</option>
+                <option value="2">March</option>
+                <option value="3">April</option>
+                <option value="4">May</option>
+                <option value="5">June</option>
+                <option value="6">July</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">October</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+            </select>
+        </div>
+    </div>
+
+    <main class="admin-container">
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Movies</h3>
+                <p id="totalMoviesStat">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Messages</h3>
+                <p id="newMessagesStat">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenueStat">₱0.00</p>
+            </div>
+            <div class="stat-card" id="user-stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsersStat">0</p>
+            </div>
+        </div>
+
+        <div class="dashboard-charts">
+            <div class="chart-container">
+                <h3>Movies by Category</h3>
+                <canvas id="moviesByCategoryChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Messages by Day</h3>
+                <canvas id="messagesByDayChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Revenue by Movie</h3>
+                <canvas id="revenueByMovieChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Viewers by Movie</h3>
+                <canvas id="viewersByMovieChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Most Active Users (by Bookings)</h3>
+                <canvas id="mostActiveUsersChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Ticket Sales by Day of Week</h3>
+                <canvas id="salesByDayOfWeekChart"></canvas>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <h2>Manage Movies</h2>
+            <div class="search-admin-container">
+                <input type="text" id="adminSearchInput" placeholder="     Search by title or category...">
+            </div>
+            <!-- Category Filter Dropdown -->
+            <select id="movieCategoryFilter" style="margin-left: 10px; padding: 8px; border-radius: 5px; border: 1px solid #555; background-color: #3a3a3a; color: #f0f0f0;">
+                <option value="">All Categories</option>
+                <option value="Now Showing">Now Showing</option>
+                <option value="Advance Ticket Selling">Advance Ticket Selling</option>
+                <option value="Coming Soon">Coming Soon</option>
+            </select>
+            <button id="addMovieBtn">Add New Movie</button>
+        </div>
+        <div class="movie-list-container">
+            <table id="movieList">
+                <thead>
+                    <tr>
+                        <th></th> <!-- Drag Handle -->
+                        <th>Poster</th>
+                        <th class="sortable" data-sort="title">Title</th>
+                        <th class="sortable" data-sort="category">Category</th>
+                        <th class="sortable" data-sort="bookings">Bookings</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-controls">
+            <button id="prevPageBtn" disabled>Previous </button>
+            <span id="pageInfo"></span>
+            <button id="nextPageBtn" disabled> Next</button>
+        </div>
+
+        <hr style="border-color: #444; margin: 40px 0;">
+
+        <div class="toolbar">
+            <h2>Manage Messages</h2>
+            <div class="search-admin-container">
+                <input type="text" id="messageSearchInput" placeholder="Search by name, email, or subject...">
+            </div>
+        </div>
+        <div class="movie-list-container">
+            <table id="messageList">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort-msg="fullname">Fullname</th>
+                        <th class="sortable" data-sort-msg="username">Username</th>
+                        <th class="sortable" data-sort-msg="subject">Subject</th>
+                        <th class="sortable" data-sort-msg="date">Date Received</th>
+                        <th class="sortable" data-sort-msg="status">Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="pagination-controls">
+            <button id="prevMessagePageBtn" disabled>Previous </button>
+            <span id="messagePageInfo"></span>
+            <button id="nextMessagePageBtn" disabled> Next</button>
+        </div>
+
+        <hr style="border-color: #444; margin: 40px 0;">
+
+        <div class="toolbar">
+            <h2>All Ticket Bookings</h2>
+            <div class="search-admin-container">
+                <input type="text" id="bookingSearchInput" placeholder="Search by user or movie title...">
+            </div>
+            <button id="verifyBookingsBtn" class="btn-primary">Verify Bookings</button>
+            <button id="exportBookingsCsvBtn" class="btn-secondary">Export to CSV</button>
+        </div>
+        <div class="movie-list-container">
+            <table id="bookingList">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Movie Title</th>
+                        <th>Date & Time</th>
+                        <th>Seats</th>
+                        <th>Status</th>
+                        <th>Total Price (PHP)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="pagination-controls">
+            <button id="prevBookingPageBtn" disabled>Previous </button>
+            <span id="bookingPageInfo"></span>
+            <button id="nextBookingPageBtn" disabled> Next</button>
+        </div>
+
+        <hr style="border-color: #444; margin: 40px 0;">
+
+        <div class="toolbar">
+            <h2>Manage Users</h2>
+            <div class="search-admin-container">
+                <input type="text" id="userSearchInput" placeholder="Search by username...">
+            </div>
+        </div>
+        <div class="movie-list-container">
+            <table id="userList">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort-user="username">Username</th>
+                        <th class="sortable" data-sort-user="totalBookings">Total Bookings</th>
+                        <th class="sortable" data-sort-user="registeredOn">Date Registered</th>
+                        <th class="sortable" data-sort-user="status">Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="pagination-controls">
+            <button id="prevUserPageBtn" disabled>Previous </button>
+            <span id="userPageInfo"></span>
+            <button id="nextUserPageBtn" disabled> Next</button>
+        </div>
+    </main>
+
+    <!-- Add/Edit Movie Modal -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modalTitle">Add New Movie</h3>
+            <form id="movieForm">
+                <input type="hidden" id="movieId">
+                <div class="form-group">
+                    <label for="movieTitle">Movie Title</label>
+                    <input type="text" id="movieTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="moviePoster">Poster URL (e.g., poster/superman.jfif)</label>
+                    <input type="text" id="moviePoster" required>
+                </div>
+                <div class="form-group">
+                    <label for="movieBanner">Banner Image URL (optional)</label>
+                    <input type="text" id="movieBanner">
+                </div>
+                <div class="form-group">
+                    <label for="movieSynopsis">Synopsis</label>
+                    <textarea id="movieSynopsis" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="movieGenre">Genre (comma-separated)</label>
+                    <input type="text" id="movieGenre" placeholder="e.g., Action, Fantasy, Adventure"></input>
+                </div>
+                <div class="form-group">
+                    <label for="movieDirector">Director(s)</label>
+                    <input type="text" id="movieDirector">
+                </div>
+                <div class="form-group">
+                    <label for="movieCast">Cast (comma-separated)</label>
+                    <input type="text" id="movieCast">
+                </div>
+                <div class="form-group">
+                    <label for="movieRating">MTRCB Rating (e.g., G, PG, R-18)</label>
+                    <input type="text" id="movieRating" placeholder="e.g., PG">
+                </div>
+                <div class="form-group">
+                    <label for="movieTrailer">YouTube Embed URL</label>
+                    <input type="text" id="movieTrailer" placeholder="e.g., https://www.youtube.com/embed/VIDEO_ID">
+                </div>
+                <div class="form-group">
+                    <label for="movieCategory">Category</label>
+                    <select id="movieCategory" required>
+                        <option value="Now Showing">Now Showing</option>
+                        <option value="Advance Ticket Selling">Advance Ticket Selling</option>
+                        <option value="Coming Soon">Coming Soon</option>
+                    </select>
+                </div>
+                <button type="submit" id="saveMovieBtn">Save Movie</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-sm">
+            <h3>Confirm Deletion</h3>
+            <p>Are you sure you want to delete this movie? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmDeleteBtn" class="delete-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Message Modal -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn close-message-btn">&times;</span>
+            <h3 id="messageModalTitle">Message Details</h3>
+            <div id="messageDetails">
+                <!-- Details will be injected here -->
+            </div>
+            <hr style="border-color: #444; margin: 20px 0;">
+            <div id="messageConversation">
+                <!-- Conversation history will be injected here -->
+            </div>
+            <div class="reply-form-container">
+                <textarea id="messageReplyText" placeholder="Type your reply here..."></textarea>
+                <button id="sendMessageReplyBtn" class="btn-primary">Send Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Cancel Booking Modal -->
+    <div id="adminCancelBookingModal" class="modal">
+        <div class="modal-content modal-sm">
+            <h3>Confirm Booking Cancellation</h3>
+            <p>Are you sure you want to cancel this booking? This action is permanent and cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="adminCancelAbortBtn" class="btn-secondary">No</button>
+                <button id="adminCancelConfirmBtn" class="delete-btn">Yes, Cancel Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Verification Modal -->
+    <div id="bookingVerificationModal" class="modal">
+        <div class="modal-content modal-lg">
+            <span class="close-btn close-verification-modal-btn">&times;</span>
+            <h3>Bookings Pending Payment</h3>
+            <div class="search-admin-container" style="margin: 20px 0 0;">
+                <input type="text" id="verificationSearchInput" placeholder="Search by Booking ID, User, or Movie Title...">
+            </div>
+            <div id="bookingVerificationContent" class="movie-list-container" style="margin-top: 20px;">
+                <!-- Pending bookings will be rendered here -->
+            </div>
+            <div class="modal-actions" style="justify-content: flex-start;">
+                <p>Confirming a booking will mark it as paid and remove it from this list.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Delete User Confirmation Modal -->
+    <div id="deleteUserModal" class="modal">
+        <div class="modal-content modal-sm">
+            <h3>Confirm User Deletion</h3>
+            <p>Are you sure you want to delete this user? All their booking history will also be removed. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button id="cancelUserDeleteBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmUserDeleteBtn" class="delete-btn">Delete User</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Booking History Modal -->
+    <div id="userBookingHistoryModal" class="modal">
+        <div class="modal-content modal-lg">
+            <span class="close-btn close-user-history-btn">&times;</span>
+            <h3 id="userBookingHistoryTitle">Booking History</h3>
+            <div id="userBookingHistoryContent" class="movie-list-container" style="margin-top: 20px;">
+                <!-- History will be rendered here as a table -->
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW: Export CSV Confirmation Modal -->
+    <div id="exportCsvModal" class="modal">
+        <div class="modal-content modal-sm">
+            <h3>Confirm Export</h3>
+            <p>Are you sure you want to export all booking data to a CSV file?</p>
+            <div class="modal-actions">
+                <button id="cancelExportCsvBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmExportCsvBtn" class="btn-primary">Yes, Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div id="toast-notification"></div>
+
+    <footer>
+        <p>&copy; 2025 EL CINEMATICS. All rights reserved.</p>
+    </footer>
+
+    <script src="movies.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

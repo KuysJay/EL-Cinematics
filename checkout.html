@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Wilsen Cinematics</title>
+    <link rel="shortcut icon" href="poster/W.jfif" type="image/x-icon">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        h1 {
+            color: #f44336;
+            margin-bottom: 20px;
+        }
+        .checkout-container {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(244, 67, 54, 0.2);
+            text-align: left;
+        }
+        .checkout-container h2 {
+            color: #fff;
+            margin-top: 0;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .checkout-container p {
+            font-size: 15px;
+            margin: 8px 0;
+            color: #ccc;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #fff;
+        }
+        .price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #f44336;
+            margin-top: 15px;
+        }
+        .confirm-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 25px;
+            background-color: #f44336;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 25px;
+        }
+        .confirm-button:hover {
+            background-color: #d32f2f;
+        }
+        .confirm-button:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Review Your Order</h1>
+    <div class="checkout-container">
+        <h2>Booking Summary</h2>
+        <p><strong>Booking for:</strong> <span class="highlight" id="summaryUser">--</span></p>
+        <p><strong>Movie:</strong> <span class="highlight" id="summaryTitle">--</span> (<span id="summaryFormat">--</span>)</p>
+        <p><strong>Date:</strong> <span class="highlight" id="summaryDate">--</span></p>
+        <p><strong>Time:</strong> <span class="highlight" id="summaryTime">--</span></p>
+        <p><strong>Cinema:</strong> <span class="highlight" id="summaryCinema">--</span></p>
+        <p><strong>Location:</strong> <span class="highlight" id="summaryLocation">--</span></p>
+        <p><strong>Seats:</strong> <span class="highlight" id="summarySeats">--</span></p>
+        <p class="price">Total Price: <span id="summaryTotalPrice">--</span></p>
+        <button id="confirmReservationBtn" class="confirm-button">Confirm Reservation</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookingInProgress = JSON.parse(localStorage.getItem('bookingInProgress'));
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            const confirmBtn = document.getElementById('confirmReservationBtn');
+
+            if (!bookingInProgress || !loggedInUser) {
+                alert('No booking in progress or you are not logged in. Redirecting to home.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Populate summary details
+            if (loggedInUser) {
+                document.getElementById('summaryUser').innerText = loggedInUser;
+            }
+
+            document.getElementById('summaryTitle').innerText = bookingInProgress.title || '--';
+            document.getElementById('summaryFormat').innerText = bookingInProgress.format || '--';
+            document.getElementById('summaryDate').innerText = bookingInProgress.date || '--';
+            document.getElementById('summaryTime').innerText = bookingInProgress.time || '--';
+            document.getElementById('summaryCinema').innerText = bookingInProgress.cinema || '--';
+            document.getElementById('summaryLocation').innerText = bookingInProgress.location || '--';
+            document.getElementById('summarySeats').innerText = bookingInProgress.seats.join(', ') || '--';
+            document.getElementById('summaryTotalPrice').innerText = `${bookingInProgress.totalPrice} php` || '--';
+
+            function finalizeBooking() {
+                const timestamp = Date.now();
+                // Create a more user-friendly, shorter, random ID
+                const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+                const userFriendlyId = `${String(timestamp).slice(-6)}-${randomPart}`;
+
+                const finalBooking = { ...bookingInProgress, username: loggedInUser, bookingId: userFriendlyId, bookingTimestamp: timestamp, paymentMethod: 'Cash on Hand', status: 'Pending Payment' };
+
+                localStorage.setItem('latestBooking', JSON.stringify(finalBooking));
+                const historyKey = `bookings_${loggedInUser}`;
+                let userHistory = JSON.parse(localStorage.getItem(historyKey)) || [];
+                userHistory.unshift(finalBooking);
+                localStorage.setItem(historyKey, JSON.stringify(userHistory));
+                localStorage.removeItem('bookingInProgress');
+
+                // --- NEW: Add seats to the global reservation list ---
+                const { title, date, time, cinema, seats } = bookingInProgress;
+                const reservationKey = `reservations_${title}_${date}_${time}_${cinema}`;
+                const currentReservations = JSON.parse(localStorage.getItem(reservationKey)) || [];
+
+                const newSeatReservations = seats.map(seatId => ({
+                    seatId: seatId,
+                    timestamp: timestamp // Use the same timestamp as the booking
+                }));
+
+                const updatedReservations = [...currentReservations, ...newSeatReservations];
+                localStorage.setItem(reservationKey, JSON.stringify(updatedReservations));
+                // --- END NEW ---
+
+                // Redirect to the payment success page
+                window.location.href = 'payment.html';
+            }
+
+            confirmBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                confirmBtn.disabled = true;
+                confirmBtn.innerText = 'Processing...';
+                // Simulate a short delay before finalizing
+                setTimeout(() => finalizeBooking(), 1000);
+            });
+        });
+    </script>
+</body>
+</html>

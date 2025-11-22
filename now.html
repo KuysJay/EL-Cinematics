@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOW YOU SEE ME</title>
+    <link rel="stylesheet" href="now.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html"><img src="poster/el.jfif" alt="el"/></a>
+            </div>
+        </div>
+    </header>
+
+  
+    <main>
+        <h2 class="now-showing">COMING SOON</h2>
+        <div class="movie-section">
+            <div class="poster" aria-label="#">
+                <img src="poster/now.jpg" alt="avatar" />
+            </div>
+            <div class="details" role="region" aria-labelledby="movieTitle">
+                <div class="title" id="movieTitle">NOW YOU SEE ME</div>
+                <div class="info">
+                    <p><span class="rating-label">MTRCB Rating:</span> <span class="rating">NYR</span></p>
+                    <p>Genre: Crime, Thriller, Mystery</p>
+                    <p>Director: Louis Leterrier</p>
+                    <p>Cast: Jesse Eisenberg, Mark Ruffalo, Woody Harrelson, Isla Fisher, Dave Franco, Morgan Freeman, Michael Caine, among others.</p>
+                    <p>A team of world-class illusionists known as "The Four Horsemen" pull off daring heists during their performances, showering stolen money onto their audiences. As an FBI agent and an Interpol detective close in, the magicians must stay one step ahead—using mind-bending tricks, elaborate misdirection, and a mysterious mastermind pulling the strings.</p>
+                    <p>Available in: 2D, 3D</p>
+                    <a href="#" class="trailer-link" id="openTrailer">
+  <svg fill="red" height="16" width="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+  See Trailer
+</a>
+            </div> 
+        </div>
+    </main>
+
+   
+    <div id="trailerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">NOW YOU SEE ME</div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/4OtM9j2lcUA?si=zeFjjH9gO-IFChwd" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EL CINEMATICS. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

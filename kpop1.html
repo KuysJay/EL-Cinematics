@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPop Demon Hunters</title>
+    <link rel="stylesheet" href="kpop1.css">
+    <link rel="stylesheet" href="kpop.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html"><img src="poster/el.jfif" alt="el"/></a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="cinema-info">
+            <h2>EL CINEMATICS: Ilocos Sur</h2>
+            <p><strong>Address:</strong> Brgy. Jardin, Tagudin, Ilocos Sur</p>
+            <p><strong>Contact Number:</strong> 09090909090</p>
+            <p><strong>Cinemas:</strong> 2</p>
+        </section>
+        <h2 class="now-showing">NOW SHOWING</h2>
+        <div class="movie-section">
+            <div class="poster" aria-label="#">
+                <img src="poster/kpop.jfif" alt="kpop" />
+            </div>
+            <div class="details" role="region" aria-labelledby="movieTitle">
+                <div class="title" id="movieTitle">KPOP DEMON HUNTERS</div>
+                <div class="info">
+                    <p><span class="rating-label">MTRCB Rating:</span> <span class="rating">PG</span></p>
+                    <p>Genre: Action, Adventure, Comedy, Fantasy, Animation, Musical</p>
+                    <p>Directors: Maggie Kang & Chris Appelhans</p>
+                    <p>Voice Casts: Arden Cho, May Hong Ji‑young Yoo etc.</p>
+                    <p>Follows a fierce K-pop idol who balances global stardom with a secret life of battling demons. She is the embodiment of strength, sisterhood, and cultural pride in a world that idolizes perfection but hides real monsters in the spotlight.</p>
+                    <p>Available in: 2D, 3D</p>
+                    <a href="#" class="trailer-link" id="openTrailer">
+                        <svg fill="red" height="16" width="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>See Trailer</a>
+                </div>
+
+
+               <select class="buy-tickets" id="dateDropdown">
+                    <option value="">SELECT AVAILABLE DATE/S:</option>
+                    <option value="December 10, 2025">December 10, 2025</option>
+                    <option value="December 11, 2025">December 11, 2025</option>
+                    <option value="December 12, 2025">December 12, 2025</option>
+                </select>
+
+                <select class="buy-tickets" id="formatDropdown">
+                    <option value="">WATCH IN:</option>
+                    <option value="2D">2D</option>
+                    <option value="3D">3D</option>
+                </select>
+
+                <select class="buy-tickets" id="timeDropdown">
+                    <option value="">SELECT TIME:</option>
+                    <option value="2:30 PM">2:30 PM</option>
+                    <option value="5:30 PM">5:30 PM</option>
+                    <option value="8:30 PM">8:30 PM</option>
+                </select>
+
+                <select class="buy-tickets" id="cinemaDropdown">
+                    <option value="">SELECT CINEMA:</option>
+                    <option value="Cinema 1">Cinema 1</option>
+                    <option value="Cinema 2">Cinema 2</option>
+                </select>
+
+<button type="button" onclick="goToSeating(this)" data-movie="KPOP DEMON HUNTERS">View Seating Schedule</button>
+            </div>
+        </div>
+    </main>
+
+   
+    <div id="trailerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-header">KPOP DEMON HUNTERS</div>
+            <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/3JTVQTk36R8?si=EWUw1rYcrr2cQnLl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 EL CINEMATICS. All rights reserved.</p>
+    </footer>
+    
+
+    <script src="script.js"></script>
+</body>
+
+</html>

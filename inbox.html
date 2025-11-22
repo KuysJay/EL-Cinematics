@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Inbox - EL CINEMATICS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .inbox-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: #1e1e1e; /* Darker background for consistency */
+            border: 1px solid #333;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .inbox-container h1 {
+            color: #f44336;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem; /* Slightly larger heading */
+        }
+
+        .message-thread {
+            background-color: #2a2a2a;
+            border: 1px solid #333; /* Softer border */
+            border-left: 5px solid #f44336; /* Emphasize with brand color */
+            border-radius: 8px; /* Softer corners */
+            margin-bottom: 15px; /* Slightly less space between threads */
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transition for all properties */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* Subtle shadow */
+        }
+
+        .message-thread:hover {
+            background-color: #333; /* Darker on hover */
+            transform: translateY(-2px); /* Lift effect */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* Enhanced shadow on hover */
+        }
+
+        .thread-summary {
+            padding: 15px 20px; /* More horizontal padding */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px; /* Space between text and status */
+        }
+
+        .thread-summary h4 { margin: 0; color: #fff; font-size: 1.2rem; } /* Slightly larger title */
+        .thread-summary p { margin: 5px 0 0; color: #ccc; font-size: 0.85rem; } /* Slightly smaller date */
+
+        .thread-summary .status {
+            padding: 5px 10px; /* More padding for badges */
+            border-radius: 15px; /* More pill-shaped */
+            font-size: 11px; /* Keep text small */
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        .status-new { background-color: #3498db; }
+        .status-read { background-color: #f39c12; }
+        .status-replied { background-color: #2ecc71; }
+
+        .thread-conversation {
+            display: none; /* Hidden by default */
+            background-color: #222; /* Slightly different background when open */
+            padding: 15px 20px; /* Consistent padding */
+            border-top: 1px solid #444;
+            margin-top: 15px;
+            border-bottom-left-radius: 8px; /* Match parent thread radius */
+            border-bottom-right-radius: 8px; /* Match parent thread radius */
+        }
+
+        /* Replaced bubble style with a more traditional block style */
+        .message-item {
+            padding: 15px;
+            border: 1px solid #4a4a4a;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .message-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .user-message {
+            background-color: #333; /* A neutral dark color for user's own messages */
+        }
+
+        .admin-reply {
+            background-color: #2a2a2a; /* A slightly different dark color for admin replies */
+            border-color: #f44336; /* Use brand color for the border to highlight admin replies */
+            color: #fff;
+        }
+
+        .message-item .meta {
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #4a4a4a;
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+
+        .admin-reply .meta { color: #f44336; font-weight: bold; }
+
+        #noMessages {
+            text-align: center;
+            color: #888; /* Softer color */
+            padding: 60px; /* More padding */
+            font-size: 1.2rem; /* Larger text */
+            background-color: #2a2a2a;
+            border-radius: 8px;
+            border: 1px dashed #444; /* Dashed border for empty state */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .inbox-container {
+                margin: 20px 15px;
+                padding: 20px;
+            }
+            .inbox-container h1 {
+                font-size: 2rem;
+            }
+            .thread-summary {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 15px;
+            }
+            .thread-summary h4 {
+                font-size: 1.1rem;
+            }
+            .thread-summary p {
+                font-size: 0.8rem;
+            }
+            .thread-summary .status {
+                margin-top: 10px;
+            }
+            .message-bubble {
+                max-width: 100%; /* Allow full width on mobile */
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo"><a href="index.html"><img src="poster/el.jfif" alt="el"/></a></div>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="nowshowing.html">Now Showing</a></li>
+                    <li><a href="advance.html">Advance Ticket Selling</a></li>
+                    <li><a href="comingsoon.html">Coming Soon</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li id="login-link"><a href="form.html">Log In</a></li>
+                    <li class="profile-nav-item" style="display: none;">
+                        <a href="javascript:void(0);" class="profile-nav-trigger" title="My Account">
+                            <img id="navProfilePic" src="poster/default-avatar.png" alt="Profile" class="nav-profile-pic">
+                        </a>
+                        <div class="profile-dropdown">
+                            <a href="profile.html">My Profile</a>
+                            <a href="my-tickets.html">Booked Tickets</a>
+                            <a href="inbox.html">Inbox</a>
+                            <a href="form.html">Log Out</a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <div class="inbox-container">
+            <h1>My Inbox</h1>
+            <div id="messageThreadsContainer">
+                <!-- Message threads will be injected here -->
+            </div>
+            <div id="noMessages" style="display: none;">
+                <p>You have no messages.</p>
+            </div>
+        </div>
+    </main>
+    <footer><p>&copy; 2025 EL CINEMATICS. All rights reserved.</p></footer>
+
+    <script src="script.js"></script>
+    <script src="inbox.js"></script>
+</body>
+</html>

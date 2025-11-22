@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - EL CINEMATICS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="poster/logo.jfif" type="image/x-icon">
+    <style>
+        /* Cinematic Contact Page */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.95)), url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?q=80&w=1931&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .contact-page-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.3);
+        }
+        .contact-page-header h1 {
+            margin: 0;
+            font-size: 3rem;
+            color: #f44336;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .contact-page-header p {
+            font-size: 1.1rem;
+            color: #ccc;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto 40px;
+            background-color: rgba(20, 20, 20, 0.85);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            border: 1px solid #333;
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-info {
+            flex-basis: 40%;
+            background-color: rgba(0,0,0,0.3);
+            padding: 40px;
+            color: #ccc;
+            border-right: 1px solid #333;
+        }
+        .contact-info h2 {
+            color: #fff;
+            text-align: left;
+            margin-top: 0;
+            border-bottom: 1px solid #f44336;
+            padding-bottom: 10px;
+        }
+        .contact-info p {
+            line-height: 1.7;
+        }
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            gap: 15px;
+            font-size: 1rem;
+        }
+        .contact-info .icon {
+            flex-shrink: 0;
+            margin-top: 3px;
+            fill: #f44336;
+        }
+
+        .map-container {
+            margin-top: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+        .map-container iframe {
+            display: block; /* Removes bottom space under iframe */
+            width: 100%;
+            height: 250px;
+            /* This filter creates a dark mode effect for the map */
+            filter: grayscale(1) invert(0.9) contrast(0.9);
+        }
+
+        .form-container {
+            flex-basis: 60%;
+            padding: 40px;
+        }
+        .form-container h2 {
+            text-align: left;
+            margin-top: 0;
+            color: #fff;
+        }
+
+        /* Form Styles */
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bbb;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #2a2a2a;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #f44336;
+            box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.3);
+        }
+        .privacy-notice {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        .privacy-notice strong {
+            color: #f44336;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            accent-color: #f44336;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Social Links */
+        .social-links {
+            margin-top: 30px;
+        }
+        .social-links h3 {
+            color: #fff;
+            text-align: left;
+            margin-top: 0;
+            border-bottom: 1px solid #f44336;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .social-links .links-container {
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #2a2a2a;
+            color: #ccc;
+            transition: background-color 0.3s, color 0.3s, transform 0.3s;
+        }
+        .social-links a:hover {
+            background-color: #f44336;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .social-links svg { width: 20px; height: 20px; fill: currentColor; }
+
+        @media (max-width: 900px) {
+            .contact-wrapper { flex-direction: column; }
+            .contact-info { border-right: none; border-bottom: 1px solid #333; }
+        }
+        @media (max-width: 600px) {
+            .form-row { flex-direction: column; gap: 0; }
+            .contact-page-header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html"><img src="poster/el.jfif" alt="EL CINEMATICS"/></a>
+            </div>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+            <nav class="main-nav" id="main-nav">
+            <ul>
+                <li><a href="nowshowing.html">Now Showing</a></li>
+                <li><a href="advance.html">Advance Ticket Selling</a></li>
+                <li><a href="comingsoon.html">Coming Soon</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li id="login-link"><a href="form.html">Log In</a></li>
+                <li class="profile-nav-item" style="display: none;">
+                    <a href="javascript:void(0);" class="profile-nav-trigger" title="My Account">
+                        <img id="navProfilePic" src="poster/default-avatar.png" alt="Profile" class="nav-profile-pic">
+                    </a>
+                    <div class="profile-dropdown">
+                        <a href="profile.html">My Profile</a>
+                        <a href="my-tickets.html">Booked Tickets</a>
+                        <a href="inbox.html">Inbox</a>
+                        <a href="form.html">Log Out</a>
+                    </div>
+                </li>
+            </ul>
+            </nav>
+            <div class="search-container">
+                <input type="text" id="movieSearchInput" placeholder="Search for a movie...">
+                <button id="searchButton" class="search-icon" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="contact-page-header">
+            <h1>Get In Touch</h1>
+            <p>Have a question, feedback, or inquiry? We're here to help. Send us a message and we'll get back to you as soon as possible.</p>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+                <p>You can also reach us directly through the channels below. Our team is available to assist you during business hours.</p>
+                <ul>
+                    <li>
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path d="M12 0c-4.198 0-8 3.403-8 7.602 0 4.198 3.469 9.21 8 16.398 4.531-7.188 8-12.2 8-16.398 0-4.199-3.801-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z"/></svg>
+                        <span>Brgy. Jardin, Tagudin, Ilocos Sur</span>
+                    </li>
+                    <li>
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path d="M20 22.621l-3.521-6.795c-1.612.933-3.463 1.424-5.479 1.424-6.627 0-11-5.373-11-11s4.373-11 11-11 11 5.373 11 11c0 3.535-1.545 6.67-4 8.874l4.5 8.747-2.5 1.379zm-8-9.621c4.411 0 8-4.037 8-9s-3.589-9-8-9-8 4.037-8 9 3.589 9 8 9z"/></svg>
+                        <span>(090) 9090-9090</span>
+                    </li>
+                    <li>
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+                        <span>contact@elcinematics.com</span>
+                    </li>
+                    <li>
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 14h-7v-8h2v6h5v2z"/></svg>
+                        <span>Mon - Sun: 10:00 AM - 11:00 PM</span>
+                    </li>
+                </ul>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3822.846853171318!2d120.4419160758832!3d16.93297471649998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391e067c0717271%3A0x1530438a28e3531c!2sJardin%2C%20Tagudin%2C%20Ilocos%20Sur!5e0!3m2!1sen!2sph!4v1721459641775!5m2!1sen!2sph" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="social-links">
+                    <h3>Follow Us</h3>
+                    <div class="links-container">
+                        <a href="https://web.facebook.com/jaypee.167735" target="_blank" title="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
+                        </a>
+                        <a href="#" target="_blank" title="Discord">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.317,4.37C18.963,3.79,17.458,3.35,15.865,3.12C15.69,3.44,15.49,3.77,15.28,4.09C13.6,3.82,11.83,3.82,10.15,4.09C9.94,3.77,9.74,3.44,9.56,3.12C7.97,3.35,6.46,3.79,5.11,4.37C1.6,8.2,0.73,12.43,1.22,16.65C2.91,17.88,4.82,18.7,6.79,19C7.15,18.52,7.46,18,7.73,17.46C7.29,17.26,6.86,17.03,6.45,16.77C6.6,16.66,6.75,16.54,6.89,16.42C9.51,17.81,12.81,17.81,15.54,16.42C15.68,16.54,15.84,16.66,15.98,16.77C15.57,17.03,15.14,17.26,14.7,17.46C14.97,18,15.28,18.52,15.64,19C17.61,18.7,19.53,17.88,21.21,16.65C21.87,11.83,20.87,7.86,20.317,4.37ZM8.68,13.83C7.63,13.83,6.76,12.99,6.76,11.97C6.76,10.96,7.63,10.11,8.68,10.11C9.73,10.11,10.6,10.96,10.6,11.97C10.6,12.99,9.73,13.83,8.68,13.83ZM13.76,13.83C12.71,13.83,11.84,12.99,11.84,11.97C11.84,10.96,12.71,10.11,13.76,10.11C14.81,10.11,15.68,10.96,15.68,11.97C15.68,12.99,14.81,13.83,13.76,13.83Z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/potatoaim34/" target="_blank" title="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069s-3.585-.011-4.85-.069c-3.252-.149-4.771-1.664-4.919-4.919-.058-1.265-.069-1.644-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="form-container">
+                <h2>Send Us a Message</h2>
+                <form id="contactForm" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Fullname</label>
+                            <input type="text" id="fullname" name="fullname" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact No.</label>
+                            <input type="text" id="contact" name="contact" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="branch">Branch</label>
+                            <select id="branch" name="branch">
+                                <option>Choose your option</option>
+                                <option>EL CINEMATICS - Ilocos Sur</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject">
+                                <option>Choose your option</option>
+                                <option>Customer Care</option>
+                                <option>Feedback</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5"></textarea>
+                    </div>
+                    <div class="privacy-notice">
+                        <strong>Privacy and Consent Notice</strong>
+                        <p>To proceed, please confirm your consent by ticking the boxes below:</p>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agree1" name="agree1" required />
+                            <label for="agree1">I have read, understood, and agree to the <strong>Privacy Policy</strong>.</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agree2" name="agree2" required />
+                            <label for="agree2">I consent to the collection, use, and processing of my personal data as outlined in the <strong>Privacy Policy</strong>.</label>
+                        </div>
+                    </div>
+                    <button class="submit-button" type="submit" >Send your message</button>
+                </form>
+                <div id="loginPrompt" style="text-align: center; padding: 50px 20px;">
+                    <h2 style="color: #f44336; text-align: center;">Login Required</h2>
+                    <p style="color: #ccc; font-size: 1.1rem;">You must be logged in to send a message.</p>
+                    <p style="margin-top: 30px;"><a href="form.html" class="btn">Log In or Register</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 EL CINEMATICS. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
